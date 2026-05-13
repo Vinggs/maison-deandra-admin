@@ -5,7 +5,7 @@ import {schemaTypes} from './schemaTypes'
 
 export default defineConfig({
   name: 'default',
-  title: 'pocc-admin',
+  title: 'Maison Deandra Admin',
 
   projectId: '7z000okv',
   dataset: 'production',
