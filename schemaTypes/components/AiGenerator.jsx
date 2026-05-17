@@ -35,13 +35,12 @@ export default function AiGenerator(props) {
         reader.onerror = (error) => reject(error)
       })
 
-      // GANTI DENGAN API KEY KAMU!
-      const API_KEY = 'AIzaSyDPijUp4ayGRa1Op6YjHL1sM78LmoNtgHw'
+      const API_KEY = process.env.SANITY_STUDIO_GEMINI_API_KEY
 
-      // PERUBAHAN: Prompt diperluas untuk meminta judul, kategori, dan tags
+      // PERUBAHAN: Prompt untuk meminta judul, kategori, dan tags
       const prompt = `You are a high-end fashion archivist. Analyze the provided image and generate the following data in a valid JSON format without any markdown formatting or additional text:
       {
-        "title": "Create a short, aesthetic, and elegant title for this outfit in English.",
+        "title": "Create a short, aesthetic, and elegant title for this outfit in French. Make it organic and sophisticated, strictly NO commas, NO punctuation, maximum 3-4 words.",
         "description": "Write a two-sentence fashion editorial description in English. Focus on the aesthetic, silhouette, and material. Ensure the tone is elegant and sophisticated, strictly avoiding rigid or AI-typical phrasing.",
         "dominant_color_hex": "Identify the most dominant color in HEX format (e.g., #8A9A5B).",
         "category": "Determine the category, strictly use either 'Man' or 'Woman'.",
