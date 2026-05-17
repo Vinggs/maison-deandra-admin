@@ -32,3 +32,6 @@
 .env
 .env.*
 !.env.example
+
+# Geminikey
+geminiKey.js

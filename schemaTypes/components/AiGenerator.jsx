@@ -1,6 +1,7 @@
 import React, {useState, useCallback} from 'react'
 import {Stack, Button, TextArea, Box, Text} from '@sanity/ui'
 import {set, unset, useFormValue, useClient} from 'sanity'
+import {GEMINI_KEY} from '../../geminiKey'
 
 export default function AiGenerator(props) {
   const {onChange, value} = props
@@ -35,7 +36,7 @@ export default function AiGenerator(props) {
         reader.onerror = (error) => reject(error)
       })
 
-      const API_KEY = process.env.SANITY_STUDIO_GEMINI_API_KEY
+      const API_KEY = GEMINI_KEY
 
       // PERUBAHAN: Prompt untuk meminta judul, kategori, dan tags
       const prompt = `You are a high-end fashion archivist. Analyze the provided image and generate the following data in a valid JSON format without any markdown formatting or additional text:
